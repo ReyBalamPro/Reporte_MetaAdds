@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte Dinámico Meta Ads — Rey Balam Productora</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --balam-gold: #D4AF37;
+      --jade: #094732;
+      --void: #0A0A0A;
+      --bone: #F5F5F0;
+    }
+    body {
+      background-color: var(--bone);
+      color: var(--void);
+      font-family: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-display {
+      font-family: 'Cinzel', 'Liberation Serif', Georgia, serif;
+      letter-spacing: 0.06em;
+    }
+    .tab-active {
+      background-color: var(--jade);
+      color: #FFFFFF;
+      border-color: var(--balam-gold);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="bg-[#0A0A0A] text-[#F5F5F0] border-b-4 border-[#D4AF37] shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-semibold mb-1">
+          Rey Balam Productora &middot; Misericordia Inesperada
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+          Reporte Dinámico Meta Ads
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-300 mt-1">
+          Cuenta <span class="font-mono text-[#D4AF37]">2109500609977564</span> &middot; 23 oct. – 24 nov. 2026 &middot; Visa &middot;&middot;&middot;&middot; 2087 &middot; Conciliación Gmail + PDFs
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-export-csv" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#D4AF37] text-[#0A0A0A] font-semibold text-xs sm:text-sm hover:bg-[#c29e2f] transition cursor-pointer">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Exportar CSV
+        </button>
+        <button id="btn-reset-filters" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-[#D4AF37]/50 text-[#F5F5F0] text-xs sm:text-sm hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          Restablecer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Notice -->
+    <div class="bg-white border-l-4 border-[#D4AF37] rounded-r-lg p-4 shadow-sm flex items-start gap-3">
+      <i data-lucide="check-circle-2" class="w-5 h-5 text-[#094732] shrink-0 mt-0.5"></i>
+      <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+        <strong>Conciliación completa (Gmail + 10 adjuntos):</strong> Se integraron los comprobantes PDF oficiales (incluyendo códigos <span class="font-mono">FBADS-765</span> y el resumen 29/10–5/11 por Q103.28), se depuraron 3 duplicados y se registraron <strong>2 intentos en estado Error</strong> del 31 oct. (<span class="font-mono">4BUU7CJVX4</span> Q40.00 y <span class="font-mono">R6ECECWVX4</span> Q40.29) en la pestaña de Fallos para evitar doble conteo.
+      </p>
+    </div>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-xl p-4 border border-gray-200 border-t-4 border-t-[#094732] shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Inversión Pagada</div>
+        <div id="kpi-total" class="font-display text-2xl sm:text-3xl font-bold text-[#094732] mt-1">Q491.17</div>
+        <div id="kpi-tax" class="text-xs text-gray-500 mt-1">VAT / Impuestos (0%): Q0.00 GTQ</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 border-t-4 border-t-[#D4AF37] shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Recibos Pagados</div>
+        <div id="kpi-count" class="font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-1">12</div>
+        <div id="kpi-modes" class="text-xs text-gray-500 mt-1">7 automáticos &middot; 4 manuales &middot; 1 cuota</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 border-t-4 border-t-[#094732] shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">Impresiones Pagadas</div>
+        <div id="kpi-impr" class="font-display text-2xl sm:text-3xl font-bold text-[#094732] mt-1">60,808</div>
+        <div class="text-xs text-gray-500 mt-1">Alcance 1–5 nov: 5,067 personas</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 border-t-4 border-t-[#D4AF37] shadow-sm">
+        <div class="text-xs uppercase tracking-wider text-gray-500 font-semibold">CPM Promedio</div>
+        <div id="kpi-cpm" class="font-display text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-1">Q8.08</div>
+        <div class="text-xs text-gray-500 mt-1">Costo por 1,000 impresiones</div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div>
+          <label for="filter-search" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Buscar Referencia / FBADS / Fecha</label>
+          <input id="filter-search" type="text" placeholder="Ej. P3RXHFWVX4, FBADS, 20 nov..." class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#094732]">
+        </div>
+        <div>
+          <label for="filter-mode" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Modalidad de Cobro</label>
+          <select id="filter-mode" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#094732]">
+            <option value="ALL">Todas las modalidades</option>
+            <option value="Automático (Límite)">Automático (Límite de pago)</option>
+            <option value="Manual">Pago manual</option>
+            <option value="Cuota dividida">Cuota dividida</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-campaign" class="block text-xs font-semibold uppercase tracking-wider text-gray-600 mb-1">Campaña</label>
+          <select id="filter-campaign" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#094732]">
+            <option value="ALL">Todas las campañas (4)</option>
+            <option value='Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."'>Pub: "Pasen Adelante al gran Circo..."</option>
+            <option value="Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.">Evento: Estreno &amp; Funciones</option>
+            <option value="Evento: 2a Presentacion de La Obra de Teatro-Musical, Misericordia Inesperada">Evento: 2a Presentación</option>
+            <option value="[20/11/2026] Promoción de https://fb.com/messenger_doc/">Promo Messenger (20/11/2026)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div class="lg:col-span-2 bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <h2 class="font-display text-sm font-bold uppercase text-[#094732] mb-3">Evolución de Pagos e Inversión Acumulada (GTQ)</h2>
+        <div class="relative h-72">
+          <canvas id="chart-timeline"></canvas>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
+        <h2 class="font-display text-sm font-bold uppercase text-[#094732] mb-3">Distribución por Campaña</h2>
+        <div class="relative h-72">
+          <canvas id="chart-campaigns"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs -->
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="flex flex-wrap border-b border-gray-200 bg-gray-50 px-4 pt-3 gap-2">
+        <button id="tab-receipts" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg border border-b-0 tab-active cursor-pointer">
+          Recibos Pagados (<span id="badge-receipts">12</span>)
+        </button>
+        <button id="tab-campaigns" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg border border-b-0 border-transparent text-gray-600 hover:text-[#094732] cursor-pointer">
+          Campañas (4)
+        </button>
+        <button id="tab-reach" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg border border-b-0 border-transparent text-gray-600 hover:text-[#094732] cursor-pointer">
+          Alcance 1–5 Nov (3)
+        </button>
+        <button id="tab-declined" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-t-lg border border-b-0 border-transparent text-gray-600 hover:text-[#094732] cursor-pointer">
+          Errores y Rechazos (6)
+        </button>
+      </div>
+
+      <!-- Panel: Receipts -->
+      <div id="panel-receipts" class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#094732] text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-3">#</th>
+              <th class="py-3 px-3">Fecha</th>
+              <th class="py-3 px-3">Intervalo</th>
+              <th class="py-3 px-3">Modalidad</th>
+              <th class="py-3 px-3">Referencia / FBADS</th>
+              <th class="py-3 px-3 text-right">Impresiones</th>
+              <th class="py-3 px-3 text-right">Monto (GTQ)</th>
+              <th class="py-3 px-3 text-center">Detalle / Gmail</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-receipts" class="text-xs sm:text-sm divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Panel: Campaigns -->
+      <div id="panel-campaigns" class="overflow-x-auto hidden">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#094732] text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4">Campaña</th>
+              <th class="py-3 px-4 text-right">Inversión (GTQ)</th>
+              <th class="py-3 px-4 text-right">% del Total</th>
+              <th class="py-3 px-4 text-right">Impresiones</th>
+              <th class="py-3 px-4 text-right">CPM (GTQ)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-campaigns" class="text-xs sm:text-sm divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Panel: Reach 1-5 Nov -->
+      <div id="panel-reach" class="overflow-x-auto hidden">
+        <div class="p-4 bg-[#F5F5F0] border-b border-gray-200 text-xs text-gray-700">
+          Datos extraídos de <strong>Akcance Publicitario.png</strong> (ventana: 1 nov. 2026 – 5 nov. 2026).
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#094732] text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4">Conjunto / Anuncio Activo</th>
+              <th class="py-3 px-4 text-right">Alcance</th>
+              <th class="py-3 px-4 text-right">Impresiones</th>
+              <th class="py-3 px-4 text-right">Frecuencia</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-reach" class="text-xs sm:text-sm divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <!-- Panel: Declined & Errors -->
+      <div id="panel-declined" class="overflow-x-auto hidden">
+        <div class="p-4 bg-red-50 border-b border-red-200 text-xs text-red-900">
+          Incluye los <strong>2 recibos PDF con estado Error</strong> del 31 oct. 2026 (no cobrados, excluidos del total pagado de Q491.17) y los <strong>4 avisos de cobro rechazado</strong> en Gmail.
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#094732] text-white text-xs uppercase tracking-wider">
+              <th class="py-3 px-4">Tipo</th>
+              <th class="py-3 px-4">Fecha / Hora</th>
+              <th class="py-3 px-4">Referencia / Asunto</th>
+              <th class="py-3 px-4 text-right">Monto Intentado</th>
+              <th class="py-3 px-4">Conciliación</th>
+              <th class="py-3 px-4 text-center">Respaldo</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-declined" class="text-xs sm:text-sm divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-gray-600 border-t border-gray-300 mt-8">
+    <strong>Rey Balam Productora</strong> &middot; 11 Avenida A 2-44, Barrio Moderno, Zona 2, Ciudad de Guatemala &middot; +502 5942 1433 &middot; productora.reybalam@gmail.com
+  </footer>
+
+  <!-- Modal Detalle -->
+  <div id="detail-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full shadow-2xl border-t-4 border-[#D4AF37] overflow-hidden">
+      <div class="bg-[#0A0A0A] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div id="modal-ref" class="text-xs font-mono text-[#D4AF37]">REF</div>
+          <h3 id="modal-title" class="font-display text-lg font-bold">Detalle del Recibo</h3>
+        </div>
+        <button id="modal-close" class="text-gray-300 hover:text-white cursor-pointer" aria-label="Cerrar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 space-y-4 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const RECEIPTS = [
+      {
+        num: 1, dateGt: "25 oct. 2026", interval: "23 oct. – 25 oct. 2026", amount: 15.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q15,00",
+        method: "Visa ···· 2087", ref: "VHA7PB2WX4", fbads: "", txId: "29174835082207413-29247927824898139",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880062802428747544|msg-f:1880062802428747544",
+        items: [
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 1683, amount: 15.00 }
+        ]
+      },
+      {
+        num: 2, dateGt: "27 oct. 2026", interval: "25 oct. – 27 oct. 2026", amount: 15.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q15,00",
+        method: "Visa ···· 2087", ref: "6G3DBCSVX4", fbads: "", txId: "29273593408998247-29284603821230545",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880208777901837866|msg-f:1880208777901837866",
+        items: [
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 2234, amount: 15.00 }
+        ]
+      },
+      {
+        num: 3, dateGt: "29 oct. 2026", interval: "26 oct. – 29 oct. 2026", amount: 25.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q25,00",
+        method: "Visa ···· 2087", ref: "HAZWNCSVX4", fbads: "FBADS-765-106770358", txId: "29287347197622870-29370608179296773",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880419348207914088|msg-f:1880419348207914088",
+        items: [
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 3899, amount: 25.00 }
+        ]
+      },
+      {
+        num: 4, dateGt: "30 oct. 2026", interval: "29 oct. – 30 oct. 2026", amount: 25.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q25,00",
+        method: "Visa ···· 2087", ref: "J9744CJVX4", fbads: "FBADS-765-106776034", txId: "29246121521745439-29489901557367438",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880510487300934927|msg-f:1880510487300934927",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 171, amount: 7.67 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 651, amount: 6.41 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 1722, amount: 10.92 }
+        ]
+      },
+      {
+        num: 5, dateGt: "4 nov. 2026", interval: "29 oct. – 31 oct. 2026", amount: 53.28,
+        mode: "Manual", reason: "Realizaste este pago manual",
+        method: "Visa ···· 2087", ref: "75LE2DWVX4", fbads: "", txId: "29470670092623914-29328146676876256",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880963839657177857|msg-f:1880963839657177857",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 670, amount: 25.39 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 1849, amount: 17.03 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 1928, amount: 10.86 }
+        ]
+      },
+      {
+        num: 6, dateGt: "5 nov. 2026", interval: "4 nov. – 5 nov. 2026", amount: 40.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q40,00",
+        method: "Visa ···· 2087", ref: "WATZMDSVX4", fbads: "", txId: "29479268111764112-29581270928230500",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1881010387754482856|msg-f:1881010387754482856",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 757, amount: 16.78 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 1698, amount: 12.29 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 2601, amount: 10.93 }
+        ]
+      },
+      {
+        num: 7, dateGt: "10 nov. 2026", interval: "4 nov. – 6 nov. 2026", amount: 92.06,
+        mode: "Manual", reason: "Realizaste este pago manual",
+        method: "Visa ···· 2087", ref: "7PM7DFAWX4", fbads: "", txId: "29440535948970657-29488777814146473",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1881493308042739697|msg-f:1881493308042739697",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 2119, amount: 44.15 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 4035, amount: 15.44 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 1453, amount: 5.91 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 3511, amount: 26.56 }
+        ]
+      },
+      {
+        num: 8, dateGt: "10 nov. 2026 (21:20 GT)", interval: "10 nov. 2026", amount: 40.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q40,00",
+        method: "Visa ···· 2087", ref: "QEGM4E2WX4", fbads: "", txId: "29530349003322691-29530349123322679",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1881493308042739697|msg-f:1881530429632153684",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 501, amount: 8.92 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 939, amount: 9.11 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 1958, amount: 8.34 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 3114, amount: 13.63 }
+        ]
+      },
+      {
+        num: 9, dateGt: "19 nov. 2026 (19:35 GT)", interval: "10 nov. – 11 nov. 2026", amount: 98.57,
+        mode: "Manual", reason: "Realizaste este pago manual",
+        method: "Visa ···· 2087", ref: "JAFJNENVX4", fbads: "", txId: "29592931937064394-29624078590616393",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1882339221490874089|msg-f:1882339221490874089",
+        items: [
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 1306, amount: 32.49 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 4044, amount: 17.65 },
+          { campaign: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", impressions: 5485, amount: 25.43 },
+          { campaign: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..."', impressions: 2286, amount: 23.00 }
+        ]
+      },
+      {
+        num: 10, dateGt: "20 nov. 2026 (20:07 GT)", interval: "20 nov. 2026", amount: 40.00,
+        mode: "Automático (Límite)", reason: "Alcanzaste tu límite de pago de Q40,00",
+        method: "Visa ···· 2087", ref: "P3RXHFWVX4", fbads: "", txId: "29619888091035441-29688757350815187",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1882431799414630270|msg-f:1882431799414630270",
+        items: [
+          { campaign: "[20/11/2026] Promoción de https://fb.com/messenger_doc/", impressions: 195, amount: 6.88 },
+          { campaign: "Evento: 2a Presentacion de La Obra de Teatro-Musical, Misericordia Inesperada", impressions: 6265, amount: 33.12 }
+        ]
+      },
+      {
+        num: 11, dateGt: "21 nov. 2026 (07:46 GT)", interval: "20 nov. – 21 nov. 2026", amount: 31.06,
+        mode: "Manual", reason: "Solicitaste este pago manual",
+        method: "Visa ···· 2087", ref: "WE246GSVX4", fbads: "", txId: "29710343885323201-29617482917942629",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1882431799414630270|msg-f:1882475798346583436",
+        items: [
+          { campaign: "[20/11/2026] Promoción de https://fb.com/messenger_doc/", impressions: 423, amount: 15.92 },
+          { campaign: "Evento: 2a Presentacion de La Obra de Teatro-Musical, Misericordia Inesperada", impressions: 2767, amount: 15.14 }
+        ]
+      },
+      {
+        num: 12, dateGt: "24 nov. 2026 (17:28 GT)", interval: "20 nov. – 21 nov. 2026", amount: 16.20,
+        mode: "Cuota dividida", reason: "Tu pago se dividió en cuotas separadas",
+        method: "Visa ···· 2087", ref: "KHV37G2WX4", fbads: "", txId: "29847262601631329-29762609813429941",
+        url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1882784180010195368|msg-f:1882784180010195368",
+        items: [
+          { campaign: "Evento: 2a Presentacion de La Obra de Teatro-Musical, Misericordia Inesperada", impressions: 129, amount: 0.55 },
+          { campaign: "[20/11/2026] Promoción de https://fb.com/messenger_doc/", impressions: 415, amount: 15.65 }
+        ]
+      }
+    ];
+
+    const REACH_NOV = [
+      { name: "Evento: Obra de Teatro-Musical Misericordia Inesperada - ESTRENO & Funciones.", reach: 2350, impressions: 2820 },
+      { name: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..." (Anuncio A)', reach: 1980, impressions: 1980 },
+      { name: 'Publicación: "Pasen Adelante Pasen adelante.., al gran Circo..." (Anuncio B)', reach: 737, impressions: 816 }
+    ];
+
+    const DECLINED = [
+      { type: "PDF Error", date: "31 oct. 2026, 10:02 a. m.", title: "Ref: 4BUU7CJVX4 (ID: 29400992622924995-29502933816064212)", amount: "Q40.00 (No cobrado)", status: "Liquidado en pago manual #5 (4 nov.)", url: "" },
+      { type: "PDF Error", date: "31 oct. 2026, 10:18 a. m.", title: "Ref: R6ECECWVX4 (ID: 29259230877101170-29401206582903599)", amount: "Q40.29 (No cobrado)", status: "Liquidado en pago manual #5 (4 nov.)", url: "" },
+      { type: "Aviso Gmail", date: "31 oct. 2026", title: "Your payment for Facebook Ads was declined", amount: "—", status: "Corresponde a los intentos del 31 oct.", url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1880581836067092541|msg-f:1880581836067092541" },
+      { type: "Aviso Gmail", date: "5 nov. 2026", title: "Your payment for Facebook Ads was declined", amount: "—", status: "Regularizado con pago manual #7 (10 nov.)", url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1881057599149501983|msg-f:1881057599149501983" },
+      { type: "Aviso Gmail", date: "11 nov. 2026", title: "Your payment for Facebook Ads was declined", amount: "—", status: "Regularizado con pago manual #9 (19 nov.)", url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1881579009343309191|msg-f:1881579009343309191" },
+      { type: "Aviso Gmail", date: "23 nov. 2026", title: "Your payment for Facebook Ads was declined", amount: "—", status: "Regularizado con cuota #12 (24 nov.)", url: "https://mail.google.com/mail/?authuser=productora.reybalam@gmail.com#all/thread-f:1882638850403090166|msg-f:1882638850403090166" }
+    ];
+
+    let timelineChart = null;
+    let campaignChart = null;
+
+    function getFilteredData() {
+      const q = document.getElementById("filter-search").value.trim().toLowerCase();
+      const mode = document.getElementById("filter-mode").value;
+      const camp = document.getElementById("filter-campaign").value;
+
+      return RECEIPTS.map(r => {
+        const items = camp === "ALL" ? r.items : r.items.filter(i => i.campaign === camp);
+        if (items.length === 0) return null;
+        if (mode !== "ALL" && r.mode !== mode) return null;
+        const hay = `${r.ref} ${r.fbads} ${r.txId} ${r.dateGt} ${r.interval} ${r.reason}`.toLowerCase();
+        if (q && !hay.includes(q)) return null;
+        const filteredAmount = items.reduce((s, i) => s + i.amount, 0);
+        const filteredImpr = items.reduce((s, i) => s + i.impressions, 0);
+        return { ...r, filteredItems: items, filteredAmount, filteredImpr };
+      }).filter(Boolean);
+    }
+
+    function renderAll() {
+      const data = getFilteredData();
+      const totalAmt = data.reduce((s, r) => s + r.filteredAmount, 0);
+      const totalImpr = data.reduce((s, r) => s + r.filteredImpr, 0);
+      const cpm = totalImpr > 0 ? (totalAmt / totalImpr) * 1000 : 0;
+
+      document.getElementById("kpi-total").textContent = `Q${totalAmt.toFixed(2)}`;
+      document.getElementById("kpi-count").textContent = data.length;
+      document.getElementById("kpi-impr").textContent = totalImpr.toLocaleString("es-GT");
+      document.getElementById("kpi-cpm").textContent = `Q${cpm.toFixed(2)}`;
+      document.getElementById("badge-receipts").textContent = data.length;
+
+      const autoC = data.filter(d => d.mode.startsWith("Automático")).length;
+      const manC = data.filter(d => d.mode === "Manual").length;
+      const cuoC = data.filter(d => d.mode === "Cuota dividida").length;
+      document.getElementById("kpi-modes").textContent = `${autoC} automáticos · ${manC} manuales · ${cuoC} cuota`;
+
+      // Table receipts
+      const tbody = document.getElementById("tbody-receipts");
+      if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-gray-500">No hay recibos que coincidan con los filtros actuales.</td></tr>`;
+      } else {
+        tbody.innerHTML = data.map(r => `
+          <tr class="hover:bg-[#F5F5F0]/70 transition">
+            <td class="py-3 px-3 font-bold text-[#094732]">#${r.num}</td>
+            <td class="py-3 px-3">${r.dateGt}</td>
+            <td class="py-3 px-3 text-gray-600">${r.interval}</td>
+            <td class="py-3 px-3">
+              <span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium ${r.mode === 'Manual' ? 'bg-amber-100 text-amber-900' : r.mode === 'Cuota dividida' ? 'bg-purple-100 text-purple-900' : 'bg-emerald-100 text-emerald-900'}">
+                ${r.mode}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-mono text-xs">
+              <div>${r.ref}</div>
+              ${r.fbads ? `<div class="text-[11px] text-[#094732] font-semibold">${r.fbads}</div>` : ""}
+            </td>
+            <td class="py-3 px-3 text-right tabular-nums">${r.filteredImpr.toLocaleString("es-GT")}</td>
+            <td class="py-3 px-3 text-right font-bold tabular-nums text-[#094732]">Q${r.filteredAmount.toFixed(2)}</td>
+            <td class="py-3 px-3 text-center">
+              <div class="inline-flex items-center gap-2">
+                <button data-receipt="${r.num}" class="btn-detail px-2.5 py-1 rounded bg-[#094732] text-white text-xs hover:bg-[#073626] cursor-pointer">Desglose</button>
+                <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[#094732] underline text-xs font-semibold">Gmail</a>
+              </div>
+            </td>
+          </tr>
+        `).join("") + `
+          <tr class="bg-[#EAE7DC] font-bold border-t-2 border-[#094732]">
+            <td colspan="5" class="py-3 px-3">Total Filtrado (${data.length} recibos)</td>
+            <td class="py-3 px-3 text-right tabular-nums">${totalImpr.toLocaleString("es-GT")}</td>
+            <td class="py-3 px-3 text-right tabular-nums text-[#094732]">Q${totalAmt.toFixed(2)}</td>
+            <td></td>
+          </tr>
+        `;
+      }
+
+      // Table campaigns
+      const campMap = {};
+      data.forEach(r => {
+        r.filteredItems.forEach(it => {
+          if (!campMap[it.campaign]) campMap[it.campaign] = { amount: 0, impressions: 0 };
+          campMap[it.campaign].amount += it.amount;
+          campMap[it.campaign].impressions += it.impressions;
+        });
+      });
+      const campRows = Object.entries(campMap).sort((a, b) => b[1].amount - a[1].amount);
+      document.getElementById("tbody-campaigns").innerHTML = campRows.map(([name, st]) => {
+        const pct = totalAmt > 0 ? (st.amount / totalAmt) * 100 : 0;
+        const cCpm = st.impressions > 0 ? (st.amount / st.impressions) * 1000 : 0;
+        return `
+          <tr class="hover:bg-[#F5F5F0]/70">
+            <td class="py-3 px-4 font-medium">${name}</td>
+            <td class="py-3 px-4 text-right font-bold tabular-nums text-[#094732]">Q${st.amount.toFixed(2)}</td>
+            <td class="py-3 px-4 text-right tabular-nums">${pct.toFixed(1)}%</td>
+            <td class="py-3 px-4 text-right tabular-nums">${st.impressions.toLocaleString("es-GT")}</td>
+            <td class="py-3 px-4 text-right tabular-nums">Q${cCpm.toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      updateCharts(data, campRows);
+    }
+
+    function updateCharts(data, campRows) {
+      const ctxT = document.getElementById("chart-timeline").getContext("2d");
+      if (timelineChart) timelineChart.destroy();
+      let acc = 0;
+      const accArr = data.map(d => { acc += d.filteredAmount; return Number(acc.toFixed(2)); });
+
+      timelineChart = new Chart(ctxT, {
+        type: "bar",
+        data: {
+          labels: data.map(d => `#${d.num} (${d.dateGt.split(" (")[0]})`),
+          datasets: [
+            {
+              label: "Monto Recibo (GTQ)",
+              data: data.map(d => Number(d.filteredAmount.toFixed(2))),
+              backgroundColor: "#094732",
+              borderRadius: 4,
+              yAxisID: "y"
+            },
+            {
+              type: "line",
+              label: "Inversión Acumulada (GTQ)",
+              data: accArr,
+              borderColor: "#D4AF37",
+              backgroundColor: "#D4AF37",
+              borderWidth: 2.5,
+              tension: 0.25,
+              yAxisID: "y1"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, title: { display: true, text: "Monto (Q)" } },
+            y1: { beginAtZero: true, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Acumulado (Q)" } }
+          }
+        }
+      });
+
+      const ctxC = document.getElementById("chart-campaigns").getContext("2d");
+      if (campaignChart) campaignChart.destroy();
+      const shortLabels = campRows.map(([n]) => n.includes("Pasen") ? "Pub: Pasen Adelante" : n.includes("ESTRENO") ? "Evento: Estreno" : n.includes("2a Presentacion") ? "Evento: 2a Presentación" : "Promo Messenger");
+      campaignChart = new Chart(ctxC, {
+        type: "doughnut",
+        data: {
+          labels: shortLabels,
+          datasets: [{
+            data: campRows.map(([, s]) => Number(s.amount.toFixed(2))),
+            backgroundColor: ["#094732", "#146B4E", "#D4AF37", "#9A7B1C"],
+            borderColor: "#FFFFFF",
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "bottom" } }
+        }
+      });
+    }
+
+    function openModal(num) {
+      const r = RECEIPTS.find(x => x.num === num);
+      if (!r) return;
+      document.getElementById("modal-ref").textContent = `Referencia: ${r.ref}${r.fbads ? ' · ' + r.fbads : ''} · ID: ${r.txId}`;
+      document.getElementById("modal-title").textContent = `Recibo #${r.num} — Q${r.amount.toFixed(2)} GTQ`;
+      document.getElementById("modal-body").innerHTML = `
+        <div class="grid grid-cols-2 gap-3 bg-[#F5F5F0] p-3 rounded-lg text-xs">
+          <div><span class="text-gray-500">Fecha:</span> <strong>${r.dateGt}</strong></div>
+          <div><span class="text-gray-500">Intervalo:</span> <strong>${r.interval}</strong></div>
+          <div><span class="text-gray-500">Método:</span> <strong>${r.method}</strong></div>
+          <div><span class="text-gray-500">Motivo:</span> <strong>${r.reason}</strong></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-[#094732] mb-2 text-xs uppercase tracking-wider">Desglose por Campaña</h4>
+          <ul class="divide-y divide-gray-200 border border-gray-200 rounded-lg">
+            ${r.items.map(it => `
+              <li class="p-2.5 flex justify-between items-start gap-3 text-xs">
+                <div>
+                  <div class="font-medium text-gray-900">${it.campaign}</div>
+                  <div class="text-gray-500">${it.impressions.toLocaleString("es-GT")} impresiones</div>
+                </div>
+                <div class="font-bold text-[#094732] whitespace-nowrap">Q${it.amount.toFixed(2)}</div>
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+        <div class="flex justify-end">
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#094732] text-white text-xs font-semibold hover:bg-[#073626]">
+            Abrir correo en Gmail
+          </a>
+        </div>
+      `;
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("detail-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchTab(tab) {
+      ["receipts", "campaigns", "reach", "declined"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.toggle("tab-active", t === tab);
+        btn.classList.toggle("border-transparent", t !== tab);
+        btn.classList.toggle("text-gray-600", t !== tab);
+      });
+    }
+
+    function exportCsv() {
+      const data = getFilteredData();
+      const rows = [["Recibo", "Fecha", "Intervalo", "Modalidad", "Referencia", "Comprobante FBADS", "ID Transaccion", "Metodo", "Impresiones", "Monto GTQ"]];
+      data.forEach(r => {
+        rows.push([r.num, `"${r.dateGt}"`, `"${r.interval}"`, `"${r.mode}"`, r.ref, r.fbads || "", r.txId, `"${r.method}"`, r.filteredImpr, r.filteredAmount.toFixed(2)]);
+      });
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "meta_ads_rey_balam_2109500609977564.csv";
+      a.click();
+    }
+
+    // Populate reach 1-5 nov table
+    const totReach = REACH_NOV.reduce((s, x) => s + x.reach, 0);
+    const totImprNov = REACH_NOV.reduce((s, x) => s + x.impressions, 0);
+    document.getElementById("tbody-reach").innerHTML = REACH_NOV.map(r => `
+      <tr class="hover:bg-[#F5F5F0]/70">
+        <td class="py-3 px-4 font-medium">${r.name}</td>
+        <td class="py-3 px-4 text-right tabular-nums">${r.reach.toLocaleString("es-GT")}</td>
+        <td class="py-3 px-4 text-right tabular-nums">${r.impressions.toLocaleString("es-GT")}</td>
+        <td class="py-3 px-4 text-right tabular-nums">${(r.impressions / r.reach).toFixed(2)}x</td>
+      </tr>
+    `).join("") + `
+      <tr class="bg-[#EAE7DC] font-bold border-t-2 border-[#094732]">
+        <td class="py-3 px-4">Subtotal Ventana 1–5 nov. 2026</td>
+        <td class="py-3 px-4 text-right tabular-nums">${totReach.toLocaleString("es-GT")}</td>
+        <td class="py-3 px-4 text-right tabular-nums">${totImprNov.toLocaleString("es-GT")}</td>
+        <td class="py-3 px-4 text-right tabular-nums">${(totImprNov / totReach).toFixed(2)}x</td>
+      </tr>
+    `;
+
+    // Populate declined & errors table
+    document.getElementById("tbody-declined").innerHTML = DECLINED.map(d => `
+      <tr class="hover:bg-[#F5F5F0]/70">
+        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${d.type === 'PDF Error' ? 'bg-red-100 text-red-900' : 'bg-amber-100 text-amber-900'}">${d.type}</span></td>
+        <td class="py-3 px-4">${d.date}</td>
+        <td class="py-3 px-4 font-mono text-xs">${d.title}</td>
+        <td class="py-3 px-4 text-right font-semibold text-red-700">${d.amount}</td>
+        <td class="py-3 px-4 text-emerald-800 font-medium">${d.status}</td>
+        <td class="py-3 px-4 text-center">${d.url ? `<a href="${d.url}" target="_blank" rel="noopener noreferrer" class="text-[#094732] underline font-semibold">Gmail</a>` : '<span class="text-gray-400 text-xs">PDF Adjunto</span>'}</td>
+      </tr>
+    `).join("");
+
+    // Event listeners
+    document.getElementById("filter-search").addEventListener("input", renderAll);
+    document.getElementById("filter-mode").addEventListener("change", renderAll);
+    document.getElementById("filter-campaign").addEventListener("change", renderAll);
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      document.getElementById("filter-search").value = "";
+      document.getElementById("filter-mode").value = "ALL";
+      document.getElementById("filter-campaign").value = "ALL";
+      renderAll();
+    });
+    document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
+    document.getElementById("tab-receipts").addEventListener("click", () => switchTab("receipts"));
+    document.getElementById("tab-campaigns").addEventListener("click", () => switchTab("campaigns"));
+    document.getElementById("tab-reach").addEventListener("click", () => switchTab("reach"));
+    document.getElementById("tab-declined").addEventListener("click", () => switchTab("declined"));
+    document.getElementById("tbody-receipts").addEventListener("click", (e) => {
+      const btn = e.target.closest(".btn-detail");
+      if (btn) openModal(Number(btn.dataset.receipt));
+    });
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeModal();
+    });
+
+    renderAll();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
